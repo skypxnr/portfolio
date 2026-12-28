@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EveryWay · Seaside Market twin</title>
+  <meta name="description" content="Interactive EveryWay digital twin: put a box on the North Ramp and watch the step-free route move to the East Path.">
+  <meta name="theme-color" content="#163044">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="everyway.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <main class="app">
+    <section class="twin" aria-label="EveryWay twin of the Seaside Market">
+      <canvas id="twin-canvas" tabindex="0" role="img" aria-label="3D twin of the Seaside Market model."></canvas>
+      <p class="twin-loading" data-twin-loading>Loading the Seaside Market model</p>
+
+      <div class="dock">
+        <p class="readout" data-readout role="status" aria-live="polite"></p>
+        <button type="button" class="action" data-action="box">Put box on ramp</button>
+        <p class="sim-note">Simulated sensor. HackGT ran a real ESP32-C3 and VL53L1X.</p>
+      </div>
+
+      <button type="button" class="chip reset" data-action="reset-view" hidden>Reset view</button>
+      <div class="toggles">
+        <button type="button" class="chip" data-panel="phone" aria-controls="panel-phone" aria-expanded="false">Phone</button>
+        <button type="button" class="chip" data-panel="operator" aria-controls="panel-operator" aria-expanded="false">Operator</button>
+      </div>
+    </section>
+
+    <aside class="panel" id="panel-phone" aria-labelledby="phone-title" hidden>
+      <header class="panel-head">
+        <h2 id="phone-title">Phone</h2>
+        <button type="button" class="close" data-close aria-label="Close phone">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="panel-body">
+        <p class="trip">Visitor Gate <span aria-hidden="true">→</span><span class="sr-only">to</span> Harbor Market</p>
+        <fieldset class="segmented-field">
+          <legend>How do you move?</legend>
+          <div class="segmented">
+            <label><input type="radio" name="profile" value="standard"><span>Standard</span></label>
+            <label><input type="radio" name="profile" value="step-free" checked><span>Step-free</span></label>
+            <label><input type="radio" name="profile" value="carrying-equipment"><span>Equipment</span></label>
+          </div>
+        </fieldset>
+        <div class="update" data-update role="status" aria-live="polite" hidden></div>
+        <section class="route-card" aria-label="Current route">
+          <p class="instruction" data-instruction>Walk toward the central plaza</p>
+          <p class="route-metrics" data-route-metrics>40 m · 42s</p>
+        </section>
+        <ol class="steps" data-steps aria-label="Turn by turn"></ol>
+        <section class="not-taken" data-not-taken-section aria-labelledby="not-taken-title">
+          <h3 id="not-taken-title">Not taken</h3>
+          <ul data-not-taken></ul>
+        </section>
+      </div>
+    </aside>
+
+    <aside class="panel" id="panel-operator" aria-labelledby="operator-title" hidden>
+      <header class="panel-head">
+        <h2 id="operator-title">Operator</h2>
+        <button type="button" class="close" data-close aria-label="Close operator">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="panel-body">
+        <section class="op" aria-labelledby="sensor-title">
+          <div class="op-head">
+            <h3 id="sensor-title">North Ramp sensor</h3>
+            <span class="state" data-beacon-state data-state="open">Open</span>
+          </div>
+          <p class="reading"><b data-beacon-mm>114 mm</b> to the nearest object</p>
+          <canvas class="spark" data-spark role="img" aria-label="Sensor distance over the last six seconds, with the 90 mm block and 110 mm open thresholds."></canvas>
+          <p class="help" data-help hidden></p>
+          <button type="button" class="override" data-action="override" aria-pressed="false">Force ramp closed</button>
+        </section>
+
+        <section class="op" aria-labelledby="path-title">
+          <h3 id="path-title">Data path</h3>
+          <ol class="pipeline" data-pipeline>
+            <li><b>ESP32-C3</b><span>VL53L1X beacon</span></li>
+            <li><b>Conduit</b><span>ingest and stream</span></li>
+            <li><b>Atlas</b><span data-pipeline-rev>world revision 1</span></li>
+            <li><b>Enigma</b><span data-pipeline-profile>Step-Free route</span></li>
+            <li><b>Clients</b><span>phone, twin, operator</span></li>
+          </ol>
+        </section>
+
+        <section class="op" aria-labelledby="view-title">
+          <h3 id="view-title">Twin view</h3>
+          <div class="segmented" role="radiogroup" aria-labelledby="view-title">
+            <label><input type="radio" name="view" value="access" checked><span>Route</span></label>
+            <label><input type="radio" name="view" value="twin"><span>Model</span></label>
+            <label><input type="radio" name="view" value="perception"><span>Points</span></label>
+          </div>
+          <p class="view-note" data-view-note hidden>Points sampled from the market mesh, not a live scan.</p>
+        </section>
+
+        <section class="op" aria-labelledby="log-title">
+          <h3 id="log-title">Event log</h3>
+          <ol class="log" data-log></ol>
+        </section>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

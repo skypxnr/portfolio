@@ -1,0 +1,66 @@
+.window {
+    position: absolute; left: 0; top: 0; width: var(--w); height: var(--h);
+    transform: translate3d(var(--x), var(--y), 0); transform-origin: 0 0;
+    display: flex; flex-direction: column; min-width: 0;
+    border-radius: 13px; overflow: hidden; background: var(--window); color: var(--fg);
+    box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-soft);
+    outline: none; container-type: size; will-change: transform; --side: 0px; --bar: 48px;
+    transition: box-shadow .2s;
+}
+.window:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.window.is-focused { box-shadow: 0 0 0 1.5px var(--accent), var(--shadow); }
+.window.is-morphing { transition: transform .3s var(--ease), width .3s var(--ease), height .3s var(--ease); }
+.window[data-mode='maximized'], .window[data-mode='left'], .window[data-mode='right'] { border-radius: 12px; }
+
+/* Window chrome */
+.window-bar { position: absolute; inset: 0 0 auto 0; z-index: 2; height: var(--bar); display: flex; align-items: center; gap: 9px; padding: 0 10px 0 14px; touch-action: none; background: var(--window-bar); border-bottom: 1px solid var(--line); }
+.window-app { flex: none; color: var(--accent); }
+.window-controls { display: flex; gap: 3px; flex: none; padding-left: 7px; border-left: 1px solid var(--line); }
+.window-control { display: grid; place-items: center; width: 27px; height: 30px; border-radius: 8px; color: var(--fg-2); cursor: pointer; }
+.window-control:hover { background: var(--accent-soft); color: var(--accent); }
+.window-control-close:hover { background: #ffc3d8; color: #422a38; }
+.window-lead { display: flex; align-items: center; gap: 6px; flex: none; }
+.window-lead:empty { display: none; }
+.window-title { font-family: var(--heading); flex: 1; min-width: 0; font-size: 15px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--fg-2); pointer-events: none; }
+.window.is-focused .window-title { color: var(--fg); }
+.window-tools { display: flex; align-items: center; gap: 8px; flex: none; }
+.window-body { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding-top: var(--bar); }
+.window-shield { position: absolute; inset: var(--bar) 0 0; z-index: 3; }
+.window.is-focused .window-shield { display: none; }
+.is-dragging iframe { pointer-events: none; }
+.window-error { padding: 28px; color: var(--fg-2); }
+
+.grip { position: absolute; z-index: 4; touch-action: none; }
+.grip-n, .grip-s { left: 20px; right: 20px; height: 7px; cursor: ns-resize; }
+.grip-e, .grip-w { top: 20px; bottom: 20px; width: 7px; cursor: ew-resize; }
+.grip-n { top: 0; } .grip-s { bottom: 0; } .grip-e { right: 0; } .grip-w { left: 0; }
+.grip-ne, .grip-nw, .grip-se, .grip-sw { width: 24px; height: 24px; z-index: 5; }
+.grip-nw, .grip-ne { width: 15px; height: 15px; }
+.grip-ne { top: 0; right: 0; cursor: nesw-resize; } .grip-sw { bottom: 0; left: 0; cursor: nesw-resize; }
+.grip-nw { top: 0; left: 0; cursor: nwse-resize; } .grip-se { bottom: 0; right: 0; cursor: nwse-resize; }
+.window[data-mode='maximized'] .grip { display: none; }
+
+/* Toolbar controls */
+.tool, .tool-group { height: 32px; border-radius: 10px; background: var(--fill); box-shadow: inset 0 0 0 1px var(--line); }
+.tool { min-width: 34px; padding: 0 11px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--fg-2); cursor: pointer; text-decoration: none; transition: background .15s, color .15s; }
+.tool:hover { background: color-mix(in srgb, var(--fg) 15%, transparent); color: var(--fg); }
+.tool:disabled { opacity: .4; pointer-events: none; }
+.tool-round { padding: 0; width: 34px; }
+.tool-round[aria-pressed='true'] { background: var(--accent); color: var(--accent-fg); }
+.tool-group { display: inline-flex; align-items: center; padding: 3px; gap: 1px; }
+.tool-group .tool { height: 28px; min-width: 34px; padding: 0 9px; border-radius: 8px; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.tool-group .tool:hover { background: color-mix(in srgb, var(--fg) 10%, transparent); }
+.tool-group .tool[aria-pressed='true'] { background: color-mix(in srgb, var(--fg) 18%, transparent); color: var(--fg); }
+.tool-primary { background: var(--accent); color: var(--accent-fg) !important; box-shadow: none; }
+
+/* Compact windows sit above the desktop panel. */
+:root[data-device='phone'] .window {
+    inset: max(10px, env(safe-area-inset-top)) 10px calc(var(--mobile-panel) + 4px); width: auto; height: auto; transform: none;
+    border-radius: 14px; box-shadow: 0 0 0 1px var(--line-strong); animation: app-open .3s var(--ease); --bar: 48px;
+}
+@keyframes app-open { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+:root[data-device='phone'] .window-bar { padding: 0 6px 0 9px; gap: 5px; }
+:root[data-device='phone'] .window-app, :root[data-device='phone'] .window-control-maximize, :root[data-device='phone'] .grip, :root[data-device='phone'] .window-shield { display: none; }
+:root[data-device='phone'] .window-control { width: 30px; height: 36px; }
+:root[data-device='phone'] .window-title { font-size: 13px; }
+:root[data-device='phone'] .tool span { display: none; }

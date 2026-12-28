@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iyad Imtiyaz Sheikh - Resume</title>
+<link rel="icon" href="favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: 'Literata'; font-style: italic; font-weight: 400 700; font-display: swap; src: url('assets/fonts/literata-latin-italic.woff2') format('woff2'); }
+  @font-face { font-family: 'Literata'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('assets/fonts/literata-latin.woff2') format('woff2'); }
+  :root {
+    --ink: #151515;
+    --link: #174f7a;
+    --paper: #fff;
+    --canvas: #ececea;
+    --rule: #363636;
+  }
+  * { box-sizing: border-box; }
+  @page { size: Letter portrait; margin: 0.35in 0.4in; }
+  html, body { margin: 0; padding: 0; color: var(--ink); }
+  html { background: var(--canvas); }
+  body {
+    background: transparent;
+    font-family: 'Literata', Georgia, serif;
+    font-size: 9.6pt;
+    line-height: 1.18;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .page {
+    width: 8.5in;
+    min-height: 11in;
+    margin: 24px auto;
+    padding: 0.35in 0.4in;
+    background: var(--paper);
+    box-shadow: 0 16px 44px rgba(20, 20, 18, 0.12), 0 2px 8px rgba(20, 20, 18, 0.08);
+  }
+  h1 { margin: 0; text-align: center; font-size: 20.5pt; line-height: 1; font-weight: 700; letter-spacing: -0.02em; }
+  .subtitle { text-align: center; margin: 4px 0 3px; font-size: 9.3pt; font-weight: 600; color: #363636; }
+  .contact { text-align: center; margin: 3px 0 8px; font-size: 8.3pt; white-space: nowrap; }
+  .contact a { color: var(--link); text-decoration: none; }
+  .section { margin-top: 10px; }
+  .section-title { font-size: 11pt; line-height: 1; font-weight: 700; margin: 0 0 4px; padding-bottom: 2px; border-bottom: 1px solid var(--rule); }
+  .row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .left { min-width: 0; }
+  .date { white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .strong { font-weight: 700; }
+  .italic { font-style: italic; }
+  p { margin: 0 0 2px; }
+  ul { margin: 2px 0 3px 15px; padding: 0; }
+  li { margin: 0 0 1.5px; padding: 0; }
+  .job, .project { margin-bottom: 7px; }
+  .job:last-child, .project:last-child { margin-bottom: 0; }
+  ::selection { background: #d8e9f5; color: var(--ink); }
+  a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+
+  @media screen and (max-width: 8.75in) {
+    .page { width: calc(100% - 24px); min-height: auto; margin: 12px auto; padding: 20px clamp(16px, 5vw, 32px) 24px; }
+    .contact { white-space: normal; line-height: 1.35; }
+    .row { gap: 8px; }
+  }
+
+  @media print {
+    html, body { background: #fff; }
+    body { font-size: 9.2pt; line-height: 1.15; }
+    .page { width: 7.7in; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+    a { color: var(--ink); }
+    .job, .project { break-inside: avoid; }
+    .section-title, .row { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Iyad Imtiyaz Sheikh</h1>
+  <p class="subtitle">IT Support Specialist | Network &amp; Linux Systems Administrator | Cybersecurity &amp; CTF Competitor</p>
+  <div class="contact">
+    Srinagar, India |
+    <a href="mailto:sheikhiyad60@gmail.com">sheikhiyad60@gmail.com</a> |
+    <a href="https://linkedin.com/in/sheikhiyadksa">linkedin.com/in/sheikhiyadksa</a> |
+    <a href="https://github.com/skypxnr">github.com/skypxnr</a>
+  </div>
+
+  <section class="section">
+    <h2 class="section-title">PROFESSIONAL SUMMARY</h2>
+    <p>Results-driven Computer Science undergraduate and International CTF Top-50 Winner (TVX CTF &amp; SecLeaf CTF 2026; Jordan Finals Qualifier) with hands-on experience in L1/L2 IT Support, CompTIA A+ (Expected 2027) hardware and OS troubleshooting, Cisco networking (CCNA 200-301 candidate), Linux system administration, and cybersecurity. Proven ability to architect 4-VLAN home-lab environments with 1TB centralized storage, logging, and automated maintenance, analyze traffic and vulnerabilities with Wireshark, Nmap, and Burp Suite, and administer Windows, Active Directory, and virtualized lab systems.</p>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">TECHNICAL SKILLS</h2>
+    <p><span class="strong">IT Support &amp; Hardware (A+):</span> L1 &amp; L2 Helpdesk Support, Hardware &amp; Software Troubleshooting, System Diagnostics, Remote Desktop Support, Peripheral &amp; Connectivity Setup, Storage &amp; Backup Management, Windows Event Viewer, Incident Triage</p>
+    <p><span class="strong">Networking &amp; Security Tools:</span> VLANs &amp; Network Segmentation, Routing &amp; Switching (Cisco IOS), DHCP, FTP, HTTP, SNMP Monitoring, Centralized Logging, Wireshark, Nmap, Burp Suite, Encryption &amp; Cryptography, Network Security Testing</p>
+    <p><span class="strong">OS &amp; Virtualization:</span> Windows OS Administration, Active Directory (Users, Groups &amp; Profiles), Virtual Machines (VMware, VirtualBox), Processes &amp; Threads, Deadlock Concepts</p>
+    <p><span class="strong">Linux &amp; Automation:</span> Linux System Administration, CLI, Bash Scripting, Python Automation, Package Management, Automated System Maintenance &amp; Troubleshooting</p>
+    <p><span class="strong">Cybersecurity &amp; CTF:</span> Malware Analysis, Reverse Engineering, Binary Exploitation, Web Exploitation, Digital Forensics, OSINT, Cryptographic Analysis, eBGP Research</p>
+    <p><span class="strong">Databases &amp; Connectivity:</span> Database Management Systems (DBMS), Client-Server Database Linking, Server-to-Portal Data Reporting</p>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">COMPETITIONS &amp; ACHIEVEMENTS</h2>
+    <div class="job">
+      <div class="row"><div class="left"><span class="strong">International CTF Competitions (TVX CTF &amp; SecLeaf CTF, 2026)</span> — <span class="italic">Top 50 Winner &amp; Jordan Finals Qualifier</span></div><div class="date">2026</div></div>
+      <ul>
+        <li>Ranked in the Top 50 globally in international Capture The Flag competitions (TVX CTF &amp; SecLeaf CTF, 2026), qualifying for the International Finals in Jordan.</li>
+        <li>Solved time-critical team challenges across cryptography, malware analysis, web exploitation, digital forensics, reverse engineering, binary exploitation, and OSINT.</li>
+        <li>Used Wireshark, Nmap, Burp Suite, and isolated virtual machines (VMware/VirtualBox) to analyze packet captures, enumerate services, test web targets, and inspect forensic artifacts.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title" id="experience">PROJECTS &amp; TECHNICAL EXPERIENCE</h2>
+    <div class="project">
+      <div class="row"><div class="left"><span class="strong">Multi-VLAN Home-Lab Network Infrastructure</span> | 4 VLANs, 1TB Storage, Logging &amp; Automation</div><div class="date">Home-Lab</div></div>
+      <ul>
+        <li>Designed, deployed, and managed a 4-VLAN segmented home-lab network providing 1TB centralized remote storage for photos and videos, media streaming, and SNMP monitoring.</li>
+        <li>Configured routers and switches to isolate traffic across all 4 VLANs while enabling secure, controlled communication between local and remote hosts.</li>
+        <li>Implemented centralized logging, automated home-lab maintenance routines, bandwidth optimization, and service availability checks for stable uptime.</li>
+      </ul>
+    </div>
+    <div class="project">
+      <div class="row"><div class="left"><span class="strong">Enterprise Network Simulation Labs</span> | GNS3 &amp; Cisco Packet Tracer</div><div class="date">Cisco IOS</div></div>
+      <ul>
+        <li>Architected and implemented multi-network topologies in GNS3 and Cisco Packet Tracer, validating Layer 1/Layer 2 physical connectivity and subnet routing.</li>
+        <li>Configured end-to-end client-server communication across segmented networks supporting core infrastructure protocols including DHCP, FTP, and HTTP.</li>
+      </ul>
+    </div>
+    <div class="project">
+      <div class="row"><div class="left"><span class="strong">Linux Fundamentals &amp; Scripting Mentoring</span> | Technical Instruction &amp; Automation</div><div class="date">Mentoring</div></div>
+      <ul>
+        <li>Taught students Linux OS fundamentals, CLI workflows, package management, and why Linux serves as the backbone of internet infrastructure.</li>
+        <li>Guided learners in writing Python and Bash automation scripts to streamline system administration tasks and build confidence in command-line troubleshooting.</li>
+      </ul>
+    </div>
+    <div class="project">
+      <div class="row"><div class="left"><span class="strong">sky-os</span> | C · Operating Systems</div><div class="date">github.com/skypxnr/sky-os</div></div>
+      <ul>
+        <li>Built a CLI-based operating system in C to learn how operating systems interact directly with hardware.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">EDUCATION</h2>
+    <div class="row"><div class="left"><span class="strong">Central University of Kashmir</span> — <span class="italic">B.Tech in Computer Science &amp; Engineering</span></div><div class="date">2024–2028</div></div>
+    <p>Core Coursework &amp; Focus: Operating Systems (Processes, Threads, Deadlocks), Computer Networking, Database Management Systems (DBMS), and Cybersecurity.</p>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">CERTIFICATIONS, EXPERIENCE &amp; TRAINING</h2>
+    <ul>
+      <li><strong>System Engineer Intern</strong> — Central University of Kashmir (November 2025 – January 2026)</li>
+      <li><strong>Cisco Certified Cybersecurity Analyst</strong></li>
+      <li><strong>CompTIA Security+</strong></li>
+      <li><strong>CompTIA A+</strong> — In Progress (Expected 2027)</li>
+      <li><strong>Cisco Certified Network Associate (CCNA 200-301)</strong> — Cisco Networking Academy (2026 – Present, In Progress)</li>
+      <li><strong>Networking Basics</strong> — Cisco Networking Academy (2025, Completed)</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

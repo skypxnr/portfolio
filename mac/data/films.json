@@ -1,0 +1,90 @@
+{
+  "profile": "https://letterboxd.com/tarushv/",
+  "updated": "2026-11-14",
+  "films": [
+    {
+      "title": "Hokum",
+      "year": "2026",
+      "rating": 3.5,
+      "watched": "2026-10-09",
+      "url": "https://letterboxd.com/tarushv/film/hokum/"
+    },
+    {
+      "title": "Grassland",
+      "year": "2024",
+      "rating": 5,
+      "watched": "2026-09-29",
+      "url": "https://letterboxd.com/tarushv/film/grassland-2024/"
+    },
+    {
+      "title": "Ice Age",
+      "year": "2002",
+      "rating": 3.5,
+      "watched": "2026-08-13",
+      "url": "https://letterboxd.com/tarushv/film/ice-age/"
+    },
+    {
+      "title": "Banana",
+      "year": "2010",
+      "rating": 2.5,
+      "watched": "2026-08-13",
+      "url": "https://letterboxd.com/tarushv/film/banana-2010/"
+    },
+    {
+      "title": "Orientation Day",
+      "year": "2010",
+      "rating": 2.5,
+      "watched": "2026-08-13",
+      "url": "https://letterboxd.com/tarushv/film/orientation-day/"
+    },
+    {
+      "title": "Home Makeover",
+      "year": "2010",
+      "rating": 3,
+      "watched": "2026-08-13",
+      "url": "https://letterboxd.com/tarushv/film/home-makeover/"
+    },
+    {
+      "title": "Arrival",
+      "year": "2016",
+      "rating": 4,
+      "watched": "2026-08-13",
+      "url": "https://letterboxd.com/tarushv/film/arrival-2016/"
+    },
+    {
+      "title": "Thunderbolts*",
+      "year": "2025",
+      "rating": 4,
+      "watched": "2026-08-13",
+      "url": "https://letterboxd.com/tarushv/film/thunderbolts/"
+    },
+    {
+      "title": "Now You See Me: Now You Don't",
+      "year": "2025",
+      "rating": 2.5,
+      "watched": "2026-08-13",
+      "url": "https://letterboxd.com/tarushv/film/now-you-see-me-now-you-dont-2025/"
+    },
+    {
+      "title": "The Sisterhood of the Traveling Pants",
+      "year": "2005",
+      "rating": 4,
+      "watched": "2026-08-13",
+      "url": "https://letterboxd.com/tarushv/film/the-sisterhood-of-the-traveling-pants/"
+    },
+    {
+      "title": "The Shawshank Redemption",
+      "year": "1994",
+      "rating": 4,
+      "watched": "2026-08-06",
+      "url": "https://letterboxd.com/tarushv/film/the-shawshank-redemption/"
+    },
+    {
+      "title": "Verity",
+      "year": "2010",
+      "rating": 4,
+      "watched": "2026-08-04",
+      "url": "https://letterboxd.com/tarushv/film/verity-2010/"
+    }
+  ]
+}
