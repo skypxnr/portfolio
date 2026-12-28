@@ -109,6 +109,17 @@ function bindGestures() {
   window.addEventListener('pointercancel', endTouch);
 }
 
+function photoWindow(side, filename, width, height, artist, postId) {
+  const credit = `Original artwork by @${artist} on X (opens in a new tab)`;
+  return h('div', { class: `photo-window photo-${side}` },
+    h('span', { class: 'photo-title', 'aria-hidden': 'true' }, filename),
+    h('img', { src: `assets/images/${filename}`, alt: '', width, height, draggable: 'false' }),
+    h('a', {
+      class: 'photo-credit', href: `https://x.com/${artist}/status/${postId}/`,
+      target: '_blank', rel: 'noopener noreferrer', title: credit,
+    }, h('img', { src: 'assets/icons/blinkiesCafe-qo.gif', alt: credit, width: 600, height: 80 })));
+}
+
 export function initDesktop(host) {
   const canvas = h('canvas', { class: 'hands', 'aria-hidden': 'true' });
   const folder = h('button', { class: 'create-folder', type: 'button', 'aria-label': 'Open create workspace', onclick: () => go('create') },
@@ -119,6 +130,8 @@ export function initDesktop(host) {
       h('button', { class: 'create-back', type: 'button', 'aria-label': 'Back to the first desktop', onclick: () => go('home'), html: glyph('chevronLeft', 18) }), h('h2', {}, 'create')),
     grid);
   el = h('div', { class: 'desktop', dataset: { scene: 'home' } }, canvas,
+    photoWindow('left', 'boccher.jpg', 1574, 2048, 'sutera_sea', '2134580677568037096'),
+    photoWindow('right', 'sparkle.jpg', 832, 1216, 'louses15', '2117628706059604118'),
     folder, space);
   host.append(el);
 
