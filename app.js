@@ -58,34 +58,41 @@
   let ctx = null;
   let timers = [];
 
-  /* ---------- Real Uploaded Audio ---------- */
-  const bgAudio = new Audio('audio/background.mp4');
+  /* ---------- Real Uploaded Audio (hidden <video> reliably decodes avc1+mp4a) ---------- */
+  const bgAudio = document.getElementById('bgMedia');
   bgAudio.loop = true;
-  bgAudio.volume = 0.45;
-  bgAudio.preload = 'auto';
+  bgAudio.volume = 0.5;
 
-  const switchAudio = new Audio('audio/folder_switch.mp4');
+  const switchAudio = document.getElementById('switchMedia');
   switchAudio.loop = false;
-  switchAudio.volume = 0.85;
-  switchAudio.preload = 'auto';
+  switchAudio.volume = 0.9;
 
   let bgStarted = false;
   function startBgMusic() {
-    if (!sfxOn || bgStarted) return;
-    bgAudio.play().then(() => {
+    if (!sfxOn) return;
+    bgAudio.muted = false;
+    if (bgStarted && !bgAudio.paused) return;
+    const p = bgAudio.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        bgStarted = true;
+      }).catch(() => {
+        /* Browser blocks autoplay until first user click/key */
+      });
+    } else {
       bgStarted = true;
-    }).catch(() => {
-      /* Browser blocks autoplay until first user gesture */
-    });
+    }
   }
 
   function playFolderSwitch() {
     if (!sfxOn) return;
     startBgMusic();
     try {
+      switchAudio.muted = false;
       switchAudio.pause();
       switchAudio.currentTime = 0;
-      switchAudio.play().catch(() => {});
+      const p = switchAudio.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
     } catch { /* ignore */ }
   }
 
@@ -94,10 +101,12 @@
     audioLabel.textContent = sfxOn ? 'AUDIO' : 'MUTED';
     if (sfxOn) {
       bgAudio.muted = false;
+      switchAudio.muted = false;
       startBgMusic();
-      if (bgAudio.paused) bgAudio.play().catch(() => {});
     } else {
       bgAudio.muted = true;
+      switchAudio.muted = true;
+      bgAudio.pause();
       switchAudio.pause();
     }
   }
